@@ -16,21 +16,29 @@
 
 \section{Research Paper Summary Table}
 
-\begin{table}[h!]
-    \centering
-    \begin{tabularx}{\textwidth}{|c|X|X|X|X|X|}
-        \hline
-        \textbf{No} & \textbf{Research Purpose} & \textbf{Used Dataset} & \textbf{Focused Methods} & \textbf{Results} & \textbf{Research Gap} \\ \hline
+\begin{longtable}{|p{0.7cm}|p{2.3cm}|p{2.0cm}|p{2.6cm}|p{2.3cm}|p{2.3cm}|}
+    \caption{Summary of Related Research Papers} \label{tab:paper_summary} \\
+    \hline
+    \textbf{No} & \textbf{Research Purpose} & \textbf{Used Dataset} & \textbf{Focused Methods} & \textbf{Results} & \textbf{Research Gap} \\ \hline
+    \endfirsthead
+    
+    \multicolumn{6}{c}{\tablename\ \thetable\ -- Continued from previous page} \\
+    \hline
+    \textbf{No} & \textbf{Research Purpose} & \textbf{Used Dataset} & \textbf{Focused Methods} & \textbf{Results} & \textbf{Research Gap} \\ \hline
+    \endhead
+    
+    \hline \multicolumn{6}{r}{Continued on next page} \\
+    \endfoot
+    
+    \hline
+    \endlastfoot
         1 & Design a hierarchical blockchain-enabled DFL system ensuring trust, fairness, and efficiency. & MNIST dataset \& Fashion-MNIST dataset & Hierarchical Blockchain-enabled DFL with MCRM, PoETA, DRTM, ADTM.& 
         Improved model accuracy and throughput with secure, fair incentives. & No formal proof of security, limited analysis of aggregation methods and malicious nodes. \\ \hline
         2 & Ensure secure model aggregation and fair incentivization in decentralized FL with malicious participants &MNIST, CIFAR-10, FEMNIST (Non-IID, 50-100 clients, 10-30\% malicious)	& Blockchain-based FL framework with reputation mechanism, consensus protocol, smart contract incentives, cryptographic secure aggregation, anomaly detection & 85-95\% accuracy, 80-95\% attack detection rate, 3-5x higher rewards for honest contributors, 15-30\%+ computation overhead, 20-40\%+ communication overhead & Scalability limitations (degrades at 1000+ clients), contribution evaluation in non-IID settings, cold-start problem, adaptive attack resistance, generalizability to other domains \\ \hline
         3 & Multi-institutional brain tumor segmentation with FL and privacy-preserving techniques without centralized data sharing & Multi-institutional brain tumor segmentation with FL and privacy-preserving techniques without centralized data sharing & 3D U-Net with HFL, modified FedAvg, differential privacy, selective weight sharing (40-50\%), noise injection, data augmentation & DSC: 89.8\% WT, 87.5\% TC, 86.6\% ET; HD95: 22.95mm WT, 8.68mm TC, 8.32mm ET; Sensitivity: 96.5\% WT; Only 1-2\% drop vs centralized & No blockchain integration, no homomorphic encryption, limited to 4 clients (scalability untested), single dataset evaluation, no incentive mechanisms, no real clinical deployment, 2-3× slower convergence, high computational cost (35 min/round) \\ \hline
         4 & Enable reliable, privacy-preserving, low-latency edge IIoT learning with adaptive incentives under non-IID data, stragglers, untrusted coordination & DHT11 temperature-humidity sensor data (50 sensors, 5 Raspberry Pi nodes) & EACON: FL + CTDE-MADDPG adaptive incentive + Hyperledger Fabric blockchain + FedProx / Krum / Trimmed-Mean robust aggregation + LoRa/Wi-Fi hybrid communication + optional DP & Task completion +19.7\%, throughput +15.4\%, latency -24.8\%, CPU -22.6\%, energy -40\%, accuracy +8-12\%, statistically significant (p<0.001); Blockchain overhead ~8\%; Byzantine-resilient to 20\% attack & Scalability beyond ~100 nodes (Raft limits); Byzantine defense degrades >25\%; long-horizon concept drift unaddressed; limited alternative ledger exploration; real industrial workload validation needed \\ \hline
         5 & Privacy-preserving distributed RL for scalable IoMT post-COVID-19 monitoring & Post-COVID-19 patient data from hospitals/health organizations & BR-FL framework, DB-RS, DCS, VNC, Blockchain consensus (PoW/PoS), FPGA fog computing & DB-RS: 0.20-0.45s search time; 77-79\% system effectiveness; 68-79\% security preservation & Blockchain scalability issues, heterogeneity management, lack of detailed implementation tools, limited real-world validation \\ \hline
-    \end{tabularx}
-    \caption{Summary of Related Research Papers}
-    \label{tab:paper_summary}
-\end{table}
+\end{longtable}
 
 
 %  For Report 
