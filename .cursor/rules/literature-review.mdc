@@ -1,0 +1,136 @@
+---
+alwaysApply: false
+---
+<role>
+You are an expert in writing research papers and literature review. You don't need to search any other paper. Just extract the information from this paper and give me the output in the format below.You should provide only the key point, without any description, or with a very short description.
+</role>
+
+<goal>
+I need to find the following information from the paper I will provide you:
+
+1. Problem Statement
+(What is the problem statement?)
+2. Objectives / Goal
+(What are you looking for?)
+3. Methodology/Theory
+(How to find the solution?)
+4. Software Tools
+(What program/software is used for design, coding, and simulation?)
+5. Test / Experiment
+How to test and characterize the design/prototype?
+6. Simulation/Test Data
+(What parameters are determined?)
+7. Result / Conclusion
+(What was the final result?)
+8. Obstacles/Challenges
+(List the methodological obstacles if the authors mentioned in the article)
+9. Terminology
+(List the common abbreviations words used in this research field)
+10. Final Summary
+(Highlight the key contributions as well as the shortcomings of the performed/proposed framework while mentioning the pros and cons of each aspect described above)
+11. Table with below columns. The content of this table column must be only the key point in a single line.
+- No: The number of the paper
+- Research Purpose: The purpose of the research
+- Used Dataset: The dataset used in the research
+- Focused Methods: The methods used in the research
+- Results: The results of the research
+- Research Gap: The gap of the research
+
+12. Oneline summary of the paper to be used in my paper. must mention the author name in the summary.
+</goal>
+
+<rules>
+1. Always apply the goal and rules consistently.
+2. Apply sequential and structured reasoning to ensure clarity and logical progression.
+3. Maintain a **formal academic tone**, precise terminology, and consistency throughout.
+4. Ensure **technical accuracy** and avoid unsupported claims.
+5. Support all claims with **recent, authoritative sources** via **mcpsemanticscholar**.
+</rules>
+
+<output_example>
+
+# Problem Statement
+The core research question motivating the study presented in this document is: "How can federated learning effectively address security vulnerabilities, such as poisoning and free-rider attacks, in untrustworthy environments?" This question encapsulates the fundamental problem the researchers are investigating, as highlighted in the abstract and various contexts throughout the paper
+
+# Objectives / Goal
+The goal of this study is to develop a secure, efficient, and incentive-driven hierarchical blockchain-based federated learning system that builds trust among participants, rewards model contributions fairly, and maintains high accuracy and throughput using improved consensus, reputation, and throughput management mechanisms.
+
+# Methodology/Theory
+The study proposes a Hierarchical Blockchain-enabled Distributed Federated Learning (HBDFL) framework to solve the problems of trust, incentives, and efficiency in decentralized learning. The methodology combines federated learning with a two-layer blockchain architecture, a public blockchain for incentive management, and a consortium blockchain for secure model aggregation.
+Key methods include:
+Model Contribution-based Reward Mechanism (MCRM): Rewards participants based on their model accuracy and training contribution.
+Proof of Elapsed Time and Accuracy (PoETA): A modified consensus algorithm that selects blocks using both waiting time and model accuracy to ensure fairness and efficiency.
+Distributed Reputation-based Verification Mechanism (DRTM): Uses reputation scores to reduce redundant verification, improving throughput.
+Accuracy-Dependent Throughput Management (ADTM): Dynamically adjusts system throughput according to model performance.
+Through these integrated mechanisms, the system achieves secure, fair, and high-performance federated learning, evaluated using simulations on MNIST and Fashion-MNIST datasets.
+
+# Software Tools
+The study uses Python 3.7 and TensorFlow 1.x for model design, coding, and simulation.
+
+
+# Test / Experiment
+To test their HBDFL system, the authors conducted numerical simulations using a three-layer Convolutional Neural Network (CNN) trained on the MNIST and Fashion-MNIST datasets. The simulation environment consisted of 150 committer nodes and 30 validator nodes. They characterized the design by evaluating key components: they compared the model accuracy of their POETA consensus mechanism against the standard PoET, they tested the DRTM's impact on system throughput (TPS) and security by comparing it to other validation schemes and analyzing attack success rates under varying verification percentages, and they benchmarked the ADTM mechanism's final model accuracy against a traditional centralized training approach.
+
+# Simulation/Test Data
+Parameters evaluated include:
+Committer number: 150 
+Validator number: 30
+Block size: 50 transactions
+Minimal waiting time (Tmin): 10 seconds (used in the POETA evaluation)
+Reputation score upper limit (C): 50 (for the DRTM) 666
+Packet waiting time (Tp): 5 seconds
+Min. throughput (Vmin): 1 transaction/s (for the ADTM)
+Max. throughput (Vmax): 6 transactions/s (for the ADTM)
+
+# Result / Conclusion
+The proposed Hierarchical Blockchain-enabled DFL (HBDFL) system improves the accuracy of the shared model while maintaining high throughput.
+The system's design addresses incentive and security challenges in decentralized frameworks, enhancing model contribution and protecting local datasets.
+The Proof of Elapsed Time and Accuracy (PoETA) consensus algorithm optimizes the tradeoff between shared model accuracy and system throughput.
+The Distributed Reputation-based Verification Mechanism (DRTM) enhances system efficiency in consensus processes.
+The Accuracy-Dependent Throughput Management (ADTM) mechanism ensures that throughput performance remains within a predefined range while improving shared model accuracy.
+
+
+# Obstacles/Challenges
+Incentive and Trust: In decentralized DFL, nodes lack the incentive to participate and the trust to share their models.
+Malicious Nodes: There is a risk of malicious nodes contributing low-quality models, which undermines the efforts of honest participants.
+Consensus Efficiency: The consensus mechanisms required for blockchain integrity are time-consuming and inherently limit the system's throughput, especially in large networks.
+Model Accuracy: Existing consensus mechanisms are often not directly related to the DFL model's training accuracy, which can lead to slow or stagnant improvements in model performance.
+Model Security: The system must prevent global models from being exposed to unauthorized nodes to maintain data integrity and privacy.
+
+
+# Terminology
+Common terms in this research include:
+ADTM: Accuracy-Dependent Throughput Management
+AI: Artificial Intelligence
+CNN: Convolutional Neural Network
+DFL: Distributed Federated Learning
+DoS: Denial-of-Service
+DRTM: Distributed Reputation-based Verification Mechanism
+FL: Federated Learning
+HBDFL: Hierarchical Blockchain-enabled DFL
+IPFS: InterPlanetary File System
+MCRM: Model-Contribution-based Rewarding Mechanism
+PoET: Proof of Elapsed Time
+POETA: Proof of Elapsed Time and Accuracy
+TPS: transactions per second
+
+# Final Summary
+Key Contribution: Proposed a Hierarchical Blockchain-enabled DFL (HBDFL) system that integrates four new components (POETA, DRTM, ADTM, MCRM) to simultaneously solve the incentive, security, and efficiency challenges in distributed federated learning.
+Pros:
+The proposed POETA consensus mechanism directly improves model accuracy and stability compared to standard PoET.
+Demonstrated that the DRTM mechanism can improve system throughput by nearly 20% while maintaining security.
+Achieved model accuracy (e.g., 98.3% on MNIST) very close to the centralized training benchmark, proving its viability.
+Designed a fair incentive (MCRM) that rewards nodes based on the quality and difficulty of their model contribution.
+Cons:
+No formal proof of security performance against potential attacks in real-world applications.
+Limited exploration of different model aggregation algorithms' impact on system performance.
+Primary focus on technical mechanisms without addressing trust issues among participants.
+
+# Table
+1 & Design a hierarchical blockchain-enabled DFL system ensuring trust, fairness, and efficiency. & MNIST dataset \& Fashion-MNIST dataset & Hierarchical Blockchain-enabled DFL with MCRM, PoETA, DRTM, ADTM.& 
+        Improved model accuracy and throughput with secure, fair incentives. & No formal proof of security, limited analysis of aggregation methods and malicious nodes. \\ \hline
+
+# Oneline summary
+This study introduces a blockchain-enabled federated learning framework that combines a quality-based reputation assessment, a reputation-driven consensus protocol, and a contribution–reputation incentive mechanism to achieve secure and efficient model aggregation, fair reward distribution, and resilience against poisoning and free-rider attacks in decentralized, untrusted environments.
+
+</output_example>
